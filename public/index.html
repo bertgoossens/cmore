@@ -50,7 +50,7 @@
     --sea-light:#e8eff2;
     --accent:#a98b63;
     --ink:#173246;
-    --muted:#5d6b74;
+    --muted:#4d5b64;
     --line:#e8dfcf;
     --shadow:0 18px 50px -22px rgba(23,63,89,.35);
     --radius:18px;
@@ -64,9 +64,11 @@
   }
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
-  h1,h2,h3,.display{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.01em}
-  h2{font-size:clamp(2rem,4vw,2.9rem)}
+  h1,h2,h3,.display{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.01em;font-optical-sizing:auto}
+  h1,h2{text-wrap:balance}
+  h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:420;letter-spacing:-.02em;line-height:1.08}
   h3{font-size:1.3rem}
+  p,li{text-wrap:pretty}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
   .section-pad{padding:110px 0}
   .eyebrow{
@@ -120,7 +122,12 @@
   /* Intro */
   .intro .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
   .intro p{color:var(--muted);margin-top:18px}
-  .intro p:first-of-type{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.4rem,2.4vw,1.85rem);line-height:1.4;color:var(--ink);margin-top:0}
+  .intro .eyebrow{margin-bottom:18px}
+  .intro p.intro-lead{font-family:'Fraunces',Georgia,serif;font-weight:380;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.15;letter-spacing:-.015em;color:var(--ink);margin:0 0 26px;text-wrap:balance}
+  .intro p{font-size:1.06rem;line-height:1.7;max-width:34rem}
+  .facts{display:flex;gap:44px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+  .facts dt{font-family:'Fraunces',Georgia,serif;font-size:2rem;font-weight:400;line-height:1;color:var(--navy);white-space:nowrap}
+  .facts dd{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
   .intro-photo{position:relative}
   .intro-photo img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;object-position:50% 75%;width:100%;height:auto}
 
@@ -130,23 +137,22 @@
   .room{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px -20px rgba(23,63,89,.35)}
   .room img{aspect-ratio:4/3;object-fit:cover;width:100%}
   .room-body{padding:24px 26px 28px}
-  .room-body h3{margin-bottom:8px}
+  .room-body h3{margin-bottom:4px}
   .room-body p{color:var(--muted);font-size:.98rem}
   .room-body ul{list-style:none;margin-top:12px;display:grid;gap:6px}
-  .room-body li{display:flex;gap:10px;font-size:.95rem;align-items:baseline}
+  .room-body li{display:flex;gap:10px;font-size:.98rem;align-items:baseline}
   .room-body li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
+  .room-body .size{color:var(--muted);white-space:nowrap}
+  .rooms-note{color:var(--muted);font-size:1.02rem;text-align:center;margin-top:-24px}
 
-  .rooms .wrap{display:grid;gap:56px}
+  .rooms .wrap{display:grid;gap:48px}
   .rooms-text{max-width:760px}
   .rooms-text h2,.loc-text h2,.prac-text h2{margin-bottom:22px}
-  .rooms-text p,.loc-text p,.prac-text p{color:var(--muted);margin-top:14px;font-size:1.06rem}
-  .rooms-text ul{list-style:none;margin-top:12px;display:grid;gap:8px}
-  .rooms-text li{display:flex;gap:12px;align-items:baseline;font-size:1.06rem}
-  .rooms-text li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
-  .room-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .room-photos img{border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 10px 30px -20px rgba(23,63,89,.35)}
+  .rooms-text p,.loc-text p,.prac-text p{color:var(--muted);margin-top:14px;font-size:1.06rem;line-height:1.7}
+  .rooms-text p{max-width:40rem}
+  .prac-text p{max-width:40rem;margin-left:auto;margin-right:auto}
   .prac-text{max-width:760px;margin:0 auto;text-align:center}
-  .cta-quote{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.25;max-width:760px}
+  .cta-quote{font-family:'Fraunces',Georgia,serif;font-weight:380;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.25;letter-spacing:-.012em;max-width:760px;text-wrap:balance}
   .cta .wrap p.cta-quote{font-size:clamp(1.6rem,3.4vw,2.5rem);opacity:1;max-width:760px;margin-bottom:0}
 
 
@@ -187,10 +193,11 @@
   /* Location */
   .location{background:var(--sea-light)}
   .loc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
-  .loc-list{list-style:none;margin-top:28px;display:grid;gap:4px}
-  .loc-list li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(35,75,99,.15)}
-  .loc-list b{font-family:'Fraunces';font-weight:500;color:var(--navy);white-space:nowrap}
-  .loc-note{margin-top:24px;color:var(--muted)}
+  .loc-list{list-style:none;margin-top:28px;border-top:1px solid rgba(35,75,99,.15)}
+  .loc-list li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid rgba(35,75,99,.15)}
+  .loc-list span{font-weight:500;color:var(--ink)}
+  .loc-list small{display:block;font-size:.85rem;font-weight:400;color:var(--muted);margin-top:2px}
+  .loc-list b{font-family:'Fraunces',Georgia,serif;font-size:1.12rem;font-weight:450;color:var(--navy);white-space:nowrap;text-align:right}
   .map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3;background:#e8eff2}
   .map iframe{width:100%;height:100%;border:0}
 
@@ -217,7 +224,7 @@
   .cal-range{font-weight:600;color:var(--navy-deep);text-transform:capitalize}
   .months{display:grid;grid-template-columns:1fr 1fr;gap:34px}
   .month h3{font-size:1.15rem;text-align:center;margin-bottom:14px;text-transform:capitalize}
-  .dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-variant-numeric:tabular-nums}
   .dow span{text-align:center;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-bottom:6px}
   .cday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:inherit;font-size:.9rem;border-radius:10px;font-weight:500;border:0;background:none;color:inherit;padding:0}
   .cday.empty{visibility:hidden}
@@ -278,6 +285,10 @@
   }
   @media (max-width:760px){
     body{font-size:16px}
+    p,li{hyphens:auto;hyphenate-limit-chars:12 5 5}
+    .intro p.intro-lead,.cta-quote{hyphens:manual}
+    .facts{gap:28px}
+    .facts dt{font-size:1.7rem}
     .section-pad{padding:76px 0}
     .wrap{padding:0 18px}
     .menu{display:none}
@@ -285,7 +296,8 @@
     .hero{min-height:78svh}
     .hero .wrap{padding-bottom:44px}
     .brand img{height:42px}
-    .room-photos,.amen-grid{grid-template-columns:1fr}
+    .room-grid,.amen-grid{grid-template-columns:1fr}
+    .rooms-note{text-align:left;margin-top:-16px}
     .lb-prev,.lb-next{top:auto;bottom:14px;transform:none}
     .lb-prev{left:14px}.lb-next{right:14px}
     .cta .wrap{padding:84px 18px}
@@ -304,7 +316,7 @@
     <a href="#top" class="brand" aria-label="C-More — naar boven"><img src="images/logo-mark.png" alt="C-More" width="960" height="561" /></a>
     <nav class="menu" aria-label="Hoofdmenu">
       <a href="#appartement">Appartement</a>
-      <a href="#fotos">Foto's</a>
+      <a href="#fotos">Foto’s</a>
       <a href="#ligging">Ligging</a>
       <a href="#praktisch">Praktisch</a>
       <a href="#beschikbaarheid">Beschikbaarheid</a>
@@ -321,7 +333,7 @@
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
   <a href="#appartement">Appartement</a>
-  <a href="#fotos">Foto's</a>
+  <a href="#fotos">Foto’s</a>
   <a href="#ligging">Ligging</a>
   <a href="#praktisch">Praktisch</a>
   <a href="#beschikbaarheid">Beschikbaarheid</a>
@@ -335,7 +347,7 @@
     <h1>Appartement aan zee</h1>
     <div class="hero-ctas">
       <a href="#beschikbaarheid" class="btn btn-light">Beschikbaarheid</a>
-      <a href="#fotos" class="btn btn-ghost">Foto's</a>
+      <a href="#fotos" class="btn btn-ghost">Foto’s</a>
     </div>
   </div>
 </section>
@@ -343,8 +355,15 @@
 <section class="intro section-pad" id="appartement">
   <div class="wrap grid">
     <div class="reveal">
-      <p>Geniet van een comfortabel verblijf aan de Belgische kust in dit recent vernieuwde en volledig ingerichte appartement aan de Leopoldlaan 268 in Middelkerke. Dankzij de grote ramen aan de voorzijde is het appartement bijzonder licht en geniet je de hele dag van een aangename hoeveelheid zonlicht.</p>
+      <span class="eyebrow">Welkom in C-More</span>
+      <p class="intro-lead">Geniet van een comfortabel verblijf aan de Belgische kust.</p>
+      <p>Dit recent vernieuwde en volledig ingerichte appartement ligt aan de Leopoldlaan 268 in Middelkerke. Dankzij de grote ramen aan de voorzijde is het bijzonder licht en geniet je de hele dag van een aangename hoeveelheid zonlicht.</p>
       <p>Het appartement biedt plaats aan maximum 6 personen en is ideaal voor een gezinsvakantie, een verblijf met vrienden of een ontspannen weekend aan zee.</p>
+      <dl class="facts">
+        <div><dt>6</dt><dd>personen</dd></div>
+        <div><dt>2</dt><dd>slaapkamers</dd></div>
+        <div><dt>1&nbsp;min.</dt><dd>van de zeedijk</dd></div>
+      </dl>
     </div>
     <div class="intro-photo reveal">
       <img src="images/leefruimte.jpg" alt="Lichte leefruimte met ronde eettafel, zithoek en grote ramen" width="1440" height="1080" loading="lazy" />
@@ -357,27 +376,48 @@
     <div class="rooms-text reveal">
       <h2>Comfortabel verblijven</h2>
       <p>De ruime leefruimte beschikt over een open, volledig uitgeruste keuken en een gezellige zithoek met Smart TV en wifi. Vanuit de leefruimte heb je een mooi uitzicht op een rustige villawijk.</p>
-      <p>Er zijn twee slaapkamers:</p>
-      <ul>
-        <li>Slaapkamer 1 met een dubbel bed (2,00 × 1,60 m)</li>
-        <li>Slaapkamer 2 met een dubbel bed (2,00 × 1,60 m) en een stapelbed (1,90 × 0,90 m)</li>
-      </ul>
-      <p>Verder beschikt het appartement over een moderne badkamer met inloopdouche en dubbele wastafel, een apart toilet en een balkon aan de achterzijde.</p>
     </div>
-    <div class="room-photos reveal">
-      <img src="images/slaapkamer1-1.jpg" alt="Slaapkamer 1 met dubbel bed" loading="lazy" />
-      <img src="images/slaapkamer2-1.jpg" alt="Slaapkamer 2 met dubbel bed en stapelbed" loading="lazy" />
-      <img src="images/badkamer.jpg" alt="Moderne badkamer met inloopdouche en dubbele wastafel" loading="lazy" />
+    <div class="room-grid reveal">
+      <article class="room">
+        <img src="images/slaapkamer1-1.jpg" alt="Slaapkamer 1 met dubbel bed" loading="lazy" />
+        <div class="room-body">
+          <h3>Slaapkamer 1</h3>
+          <ul>
+            <li><span>Dubbel bed <span class="size">(2,00 × 1,60 m)</span></span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="room">
+        <img src="images/slaapkamer2-1.jpg" alt="Slaapkamer 2 met dubbel bed en stapelbed" loading="lazy" />
+        <div class="room-body">
+          <h3>Slaapkamer 2</h3>
+          <ul>
+            <li><span>Dubbel bed <span class="size">(2,00 × 1,60 m)</span></span></li>
+            <li><span>Stapelbed <span class="size">(1,90 × 0,90 m)</span></span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="room">
+        <img src="images/badkamer.jpg" alt="Moderne badkamer met inloopdouche en dubbele wastafel" loading="lazy" />
+        <div class="room-body">
+          <h3>Badkamer</h3>
+          <ul>
+            <li>Inloopdouche</li>
+            <li>Dubbele wastafel</li>
+          </ul>
+        </div>
+      </article>
     </div>
+    <p class="rooms-note reveal">Verder is er een apart toilet en een balkon aan de achterzijde.</p>
   </div>
 </section>
 
 <section class="gallery section-pad" id="fotos">
   <div class="wrap">
     <div class="section-head center reveal">
-      <h2>Foto's</h2>
+      <h2>Foto’s</h2>
     </div>
-    <div class="filters" role="group" aria-label="Filter foto's per ruimte">
+    <div class="filters" role="group" aria-label="Filter foto’s per ruimte">
       <button class="active" data-filter="all">Alles</button>
       <button data-filter="leefruimte">Leefruimte</button>
       <button data-filter="keuken">Keuken</button>
@@ -433,10 +473,16 @@
 <section class="location section-pad" id="ligging">
   <div class="wrap loc-grid">
     <div class="loc-text reveal">
+      <span class="eyebrow">Ligging</span>
       <h2>Alles binnen handbereik</h2>
-      <p>De ligging is ideaal voor wie graag alles dichtbij heeft. De zeedijk ligt op slechts 1 minuut wandelen en de tramhalte bevindt zich op ongeveer 100 meter. In de directe omgeving vind je bovendien winkels en gezellige horecazaken.</p>
-      <p>Een delicatessenzaak bevindt zich zelfs onder het appartement, met onder andere brood, vleeswaren en tapas.</p>
-      <p>Ook het casino ligt op ongeveer 800 meter en het Vita Krokodiel-sport- en zwemcomplex op ongeveer 1 km.</p>
+      <p>De ligging is ideaal voor wie graag alles dichtbij heeft. In de directe omgeving vind je winkels en gezellige horecazaken.</p>
+      <ul class="loc-list">
+        <li><span>Zeedijk</span><b>1&nbsp;min. wandelen</b></li>
+        <li><span>Tramhalte</span><b>ca.&nbsp;100&nbsp;m</b></li>
+        <li><span>Delicatessenzaak<small>Brood, vleeswaren en tapas</small></span><b>onder het appartement</b></li>
+        <li><span>Casino</span><b>ca.&nbsp;800&nbsp;m</b></li>
+        <li><span>Vita Krokodiel<small>Sport- en zwemcomplex</small></span><b>ca.&nbsp;1&nbsp;km</b></li>
+      </ul>
     </div>
     <div class="map reveal">
       <iframe title="Kaart: Leopoldlaan 268, Middelkerke" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
