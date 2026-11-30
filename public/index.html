@@ -208,6 +208,23 @@
   .prac h3 svg{width:24px;height:24px;color:var(--accent)}
   .prac p{color:var(--muted)}
 
+  /* Prijzen */
+  .prices{background:var(--sand)}
+  .price-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+  .price-list{list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 30px}
+  .price-list li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .price-list li:last-child{border-bottom:0}
+  .price-list span{font-weight:500}
+  .price-list small{display:block;font-size:.88rem;font-weight:400;color:var(--muted);margin-top:2px}
+  .price-list b{font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:420;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .price-list b em{font-family:'Inter',system-ui,sans-serif;font-style:normal;font-size:.85rem;font-weight:500;color:var(--muted);margin-left:4px}
+  .price-note{text-align:center;color:var(--muted);font-size:.95rem;margin-top:16px}
+  .price-side{display:grid;gap:22px}
+  .price-side .prac h3{font-size:1.15rem}
+  .price-side ul{list-style:none;display:grid;gap:6px}
+  .price-side li{display:flex;justify-content:space-between;gap:14px;color:var(--muted)}
+  .price-side li b{font-weight:600;color:var(--ink);white-space:nowrap}
+
   /* CTA */
   .cta{position:relative;color:#fff;background:var(--navy);overflow:hidden}
   .cta .wrap{position:relative;z-index:1;padding:120px 24px}
@@ -280,7 +297,7 @@
   }
 
   @media (max-width:980px){
-    .intro .grid,.loc-grid{grid-template-columns:1fr;gap:50px}
+    .intro .grid,.loc-grid,.price-grid{grid-template-columns:1fr;gap:50px}
     .amen-grid{grid-template-columns:1fr 1fr}
   }
   @media (max-width:760px){
@@ -304,6 +321,8 @@
     .months{grid-template-columns:1fr;gap:26px}
     .cal-wrap{padding:24px 14px}
     .contact-form{padding:28px 18px}
+    .price-list{padding:4px 20px}
+    .price-list b{font-size:1.3rem}
     .form-grid{grid-template-columns:1fr}
     .field.check{padding-bottom:0}
   }
@@ -319,6 +338,7 @@
       <a href="#fotos">Foto’s</a>
       <a href="#ligging">Ligging</a>
       <a href="#praktisch">Praktisch</a>
+      <a href="#prijzen">Prijzen</a>
       <a href="#beschikbaarheid">Beschikbaarheid</a>
       <a href="#contact" class="btn btn-primary">Contact</a>
     </nav>
@@ -336,6 +356,7 @@
   <a href="#fotos">Foto’s</a>
   <a href="#ligging">Ligging</a>
   <a href="#praktisch">Praktisch</a>
+  <a href="#prijzen">Prijzen</a>
   <a href="#beschikbaarheid">Beschikbaarheid</a>
   <a href="#contact" class="btn btn-light">Contact</a>
 </div>
@@ -516,6 +537,36 @@
     <div class="prac-text reveal">
       <h2>Praktisch</h2>
       <p>Bij aankomst zijn de bedden, het bad- en keukenlinnen zelf te voorzien. Roken is niet toegestaan in het appartement. Kleine huisdieren zijn welkom. Rondom het appartement zijn openbare parkeerplaatsen beschikbaar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="prices section-pad" id="prijzen">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <h2>Prijzen</h2>
+    </div>
+    <div class="price-grid reveal">
+      <div>
+        <ul class="price-list">
+          <li><span>Zomer- en kerstvakantie</span><b>€115<em>/nacht</em></b></li>
+          <li><span>Paasvakantie en verlengde weekends</span><b>€115<em>/nacht</em></b></li>
+          <li><span>Middenseizoen<small>1/5 – 30/6 en 1/9 – 1/10</small></span><b>€95<em>/nacht</em></b></li>
+          <li><span>Herfst- en krokusvakantie</span><b>€95<em>/nacht</em></b></li>
+          <li><span>Laagseizoen<small>1/10 – 30/4</small></span><b>€75<em>/nacht</em></b></li>
+        </ul>
+        <p class="price-note">Minimum 2 nachten.</p>
+      </div>
+      <div class="price-side">
+        <div class="prac">
+          <h3>Inbegrepen</h3>
+          <ul><li>Water, gas en elektriciteit</li><li>Wifi en Smart TV</li></ul>
+        </div>
+        <div class="prac">
+          <h3>Niet inbegrepen</h3>
+          <ul><li>Verplichte eindschoonmaak <b>€75</b></li><li>Waarborg <b>€150</b></li></ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
