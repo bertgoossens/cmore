@@ -161,7 +161,35 @@ function month(base) {
   return el;
 }
 
+// ---- Prijs voor de gekozen periode ----
+const quoteBox = document.getElementById('quote');
+const euro = n => '€' + n.toLocaleString('nl-BE');
+const priceQuote = () => (fIn.value && fOut.value > fIn.value ? CMorePrices.quote(fIn.value, fOut.value) : null);
+
+function renderQuote() {
+  const q = priceQuote();
+  quoteBox.hidden = !q;
+  if (!q) return;
+  const row = (label, value, cls) => {
+    const r = document.createElement('div'); r.className = 'quote-row' + (cls ? ' ' + cls : '');
+    const b = document.createElement('b'); b.textContent = value;
+    r.append(label, b);
+    return r;
+  };
+  const rows = q.lines.map(l => row(`${l.nights} ${l.nights === 1 ? 'nacht' : 'nachten'} × ${euro(l.rate)}`, euro(l.nights * l.rate)));
+  rows.push(row('Eindschoonmaak', euro(q.cleaning)), row('Totaal', euro(q.total), 'quote-total'));
+  const note = document.createElement('p'); note.className = 'quote-note';
+  note.textContent = `Bij aankomst betaal je ook een waarborg van ${euro(q.deposit)}, die je terugkrijgt. Deze prijs is een richtprijs; je krijgt een bevestiging per e-mail.`;
+  quoteBox.replaceChildren(...rows, note);
+  if (q.tooShort) {
+    const w = document.createElement('p'); w.className = 'quote-warn';
+    w.textContent = `Je verblijft minimum ${CMorePrices.MIN_NIGHTS} nachten.`;
+    quoteBox.prepend(w);
+  }
+}
+
 function renderCalendar() {
+  renderQuote();
   const box = document.getElementById('calMonths');
   const m2 = new Date(view); m2.setMonth(m2.getMonth() + 1);
   box.replaceChildren(month(view), month(m2));
@@ -240,6 +268,7 @@ contactForm.addEventListener('submit', e => {
     formMsg.textContent = 'Controleer de gemarkeerde velden.';
     return;
   }
+  const q = priceQuote();
   const periode = fIn.value ? `${fmtDate(fIn.value)} – ${fmtDate(fOut.value)}` : 'nog niet gekozen';
   const subject = 'Aanvraag C-More' + (fIn.value ? ` ${fmtDate(fIn.value)} – ${fmtDate(fOut.value)}` : '');
   const body = [
@@ -248,6 +277,7 @@ contactForm.addEventListener('submit', e => {
     `Periode: ${periode}`,
     `Aantal personen: ${f.guests.value}`,
     `Huisdier: ${f.pets.checked ? 'ja' : 'nee'}`,
+    ...(q ? [`Richtprijs: ${q.nights} nachten ${euro(q.stay)} + eindschoonmaak ${euro(q.cleaning)} = ${euro(q.total)} (waarborg ${euro(q.deposit)})`] : []),
     '',
     `Naam: ${f.name.value.trim()}`,
     `E-mail: ${f.email.value.trim()}`,
